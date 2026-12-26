@@ -1,8 +1,71 @@
-import './App.css'
+import { Moon, Sun } from 'lucide-react'
+import { profile } from './data/profile'
+import { useTheme } from './hooks/useTheme'
+import { Hero } from './components/sections/Hero'
 
+/**
+ * Root single-page CV shell: sticky navigation header with theme toggle,
+ * main content region, and minimal footer.
+ */
 function App() {
+  const { theme, toggleTheme } = useTheme()
+
   return (
-    <h1>iamrushier</h1>
+    <div className="min-h-screen bg-background text-foreground">
+      <header className="sticky top-0 z-10 border-b border-border bg-background/90 backdrop-blur">
+        <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-6">
+          <a
+            href="#top"
+            className="text-sm font-semibold tracking-tight text-foreground"
+          >
+            {profile.name}
+          </a>
+
+          <nav
+            aria-label="Primary"
+            className="flex items-center gap-5 text-sm text-muted-foreground"
+          >
+            <a href="#experience" className="transition-colors hover:text-foreground">
+              Experience
+            </a>
+            <a href="#projects" className="transition-colors hover:text-foreground">
+              Projects
+            </a>
+            <a href="#skills" className="transition-colors hover:text-foreground">
+              Skills
+            </a>
+            <a href="#education" className="transition-colors hover:text-foreground">
+              Education
+            </a>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:bg-muted"
+            >
+              {theme === 'dark' ? (
+                <Sun className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Moon className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <main id="top" className="mx-auto max-w-4xl px-6 py-12">
+        <Hero profile={profile} />
+      </main>
+
+      <footer className="border-t border-border">
+        <div className="mx-auto flex max-w-4xl flex-col gap-2 px-6 py-8 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>{profile.name} · {profile.location}</p>
+          <a href={`mailto:${profile.email}`} className="hover:text-foreground">
+            {profile.email}
+          </a>
+        </div>
+      </footer>
+    </div>
   )
 }
 

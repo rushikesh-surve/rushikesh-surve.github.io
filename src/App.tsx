@@ -1,11 +1,17 @@
 import { Moon, Sun } from 'lucide-react'
+import { education } from './data/education'
+import { experience } from './data/experience'
 import { profile } from './data/profile'
+import { skills } from './data/skills'
 import { useTheme } from './hooks/useTheme'
+import { Education } from './components/sections/Education'
+import { Experience } from './components/sections/Experience'
 import { Hero } from './components/sections/Hero'
+import { Skills } from './components/sections/Skills'
 
 /**
  * Root single-page CV shell: sticky navigation header with theme toggle,
- * main content region, and minimal footer.
+ * main content sections, and minimal footer.
  */
 function App() {
   const { theme, toggleTheme } = useTheme()
@@ -55,6 +61,9 @@ function App() {
 
       <main id="top" className="mx-auto max-w-4xl px-6 py-12">
         <Hero profile={profile} />
+        <Experience items={experience} />
+        <Skills groups={skills} />
+        <Education items={education} />
       </main>
 
       <footer className="border-t border-border">

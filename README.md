@@ -1,69 +1,44 @@
-# React + TypeScript + Vite
+# Rushikesh Surve — Dynamic CV & Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Live site: [https://rushikesh-surve.github.io](https://rushikesh-surve.github.io)
 
-Currently, two official plugins are available:
+A lightweight, single-page dynamic CV built to give recruiters and hiring engineers a fast, readable overview of my backend engineering experience, projects, skills, and education — without opening a PDF.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack
 
-## Expanding the ESLint configuration
+- **React 19** + **TypeScript** + **Vite 7**
+- **Tailwind CSS v4** with semantic light/dark CSS custom properties
+- **lucide-react** icons
+- **Native HTML `<dialog>`** modal for accessible project inspection
+- **GitHub Actions** + **GitHub Pages** (`lint` + `typecheck` + `build` gates on Node 22)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Structure
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```text
+src/
+  data/          # Typed CV content (profile, experience, projects, skills, education)
+  components/
+    ui/          # Owned reusable primitives (Badge, Card, Dialog)
+    sections/    # Hero, Experience, Projects, Skills, Education
+  hooks/         # useTheme (localStorage + prefers-color-scheme sync)
+  lib/           # Pure project filter helpers and cn() class-merging utility
+  App.tsx        # Single-page layout shell
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Updating Content
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+All CV data lives in typed modules under `src/data/` conforming to `src/data/types.ts`. Updating an entry or adding a project automatically updates the rendered sections and category filter chips.
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Local Development
+
+```bash
+npm ci
+npm run dev      # Start local dev server
+npm run lint     # Run ESLint
+npm run build    # Typecheck (tsc -b) and build production bundle to dist/
+npm run preview  # Preview production build locally
 ```
+
+## Deployment
+
+Pushes to `master` trigger `.github/workflows/deploy.yml`, which runs `npm ci`, `npm run lint`, and `npm run build` before publishing `dist/` via GitHub Pages.

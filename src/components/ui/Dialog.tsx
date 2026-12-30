@@ -46,7 +46,7 @@ export function Dialog({
       }}
       aria-labelledby="dialog-title"
       className={cn(
-        'm-auto w-full max-w-xl rounded-lg border border-border bg-card p-0 text-card-foreground shadow-lg backdrop:bg-black/50 backdrop:backdrop-blur-[2px]',
+        'm-auto w-[calc(100%-2rem)] max-w-xl rounded-lg border border-border bg-card p-0 text-card-foreground shadow-lg backdrop:bg-black/50 backdrop:backdrop-blur-[2px]',
         className,
       )}
     >

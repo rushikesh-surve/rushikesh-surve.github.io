@@ -12,19 +12,26 @@ import { Projects } from './components/sections/Projects'
 import { Skills } from './components/sections/Skills'
 
 /**
- * Root single-page CV shell: sticky navigation header with theme toggle,
- * main content sections, and minimal footer.
+ * Root single-page CV shell: skip link, sticky navigation header with theme
+ * toggle, main content sections, and minimal footer.
  */
 function App() {
   const { theme, toggleTheme } = useTheme()
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <a
+        href="#top"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-foreground"
+      >
+        Skip to content
+      </a>
+
       <header className="sticky top-0 z-10 border-b border-border bg-background/90 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-6">
+        <div className="mx-auto flex h-14 max-w-4xl items-center justify-between gap-4 px-6">
           <a
             href="#top"
-            className="text-sm font-semibold tracking-tight text-foreground"
+            className="shrink-0 text-sm font-semibold tracking-tight text-foreground"
           >
             {profile.name}
           </a>
@@ -33,23 +40,35 @@ function App() {
             aria-label="Primary"
             className="flex items-center gap-5 text-sm text-muted-foreground"
           >
-            <a href="#experience" className="transition-colors hover:text-foreground">
+            <a
+              href="#experience"
+              className="hidden transition-colors hover:text-foreground sm:inline"
+            >
               Experience
             </a>
-            <a href="#projects" className="transition-colors hover:text-foreground">
+            <a
+              href="#projects"
+              className="hidden transition-colors hover:text-foreground sm:inline"
+            >
               Projects
             </a>
-            <a href="#skills" className="transition-colors hover:text-foreground">
+            <a
+              href="#skills"
+              className="hidden transition-colors hover:text-foreground sm:inline"
+            >
               Skills
             </a>
-            <a href="#education" className="transition-colors hover:text-foreground">
+            <a
+              href="#education"
+              className="hidden transition-colors hover:text-foreground sm:inline"
+            >
               Education
             </a>
             <button
               type="button"
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:bg-muted"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {theme === 'dark' ? (
                 <Sun className="h-4 w-4" aria-hidden="true" />
@@ -71,7 +90,9 @@ function App() {
 
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-4xl flex-col gap-2 px-6 py-8 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>{profile.name} · {profile.location}</p>
+          <p>
+            {profile.name} · {profile.location}
+          </p>
           <a href={`mailto:${profile.email}`} className="hover:text-foreground">
             {profile.email}
           </a>

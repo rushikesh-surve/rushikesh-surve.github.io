@@ -38,6 +38,7 @@ export function Projects({ items }: ProjectsProps) {
       >
         {categories.map((category) => {
           const isActive = category === activeFilter
+          const label = category.charAt(0).toUpperCase() + category.slice(1)
           return (
             <button
               key={category}
@@ -46,11 +47,11 @@ export function Projects({ items }: ProjectsProps) {
               onClick={() => setActiveFilter(category)}
               className={
                 isActive
-                  ? 'rounded-md bg-accent px-3 py-1.5 text-xs font-medium capitalize text-accent-foreground transition-opacity hover:opacity-90'
-                  : 'rounded-md border border-border px-3 py-1.5 text-xs font-medium capitalize text-muted-foreground transition-colors hover:bg-muted hover:text-foreground'
+                  ? 'rounded-md bg-accent px-3.5 py-2.5 text-xs font-medium text-accent-foreground transition-opacity hover:opacity-90 sm:py-1.5'
+                  : 'rounded-md border border-border px-3.5 py-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:py-1.5'
               }
             >
-              {category}
+              {label}
             </button>
           )
         })}
@@ -72,7 +73,7 @@ export function Projects({ items }: ProjectsProps) {
 
             <div className="mt-4 flex flex-wrap gap-1.5">
               {project.stack.map((tech) => (
-                <Badge key={tech} variant="default">
+                <Badge key={tech} variant="muted">
                   {tech}
                 </Badge>
               ))}

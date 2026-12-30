@@ -78,6 +78,24 @@ function App() {
             </button>
           </nav>
         </div>
+
+        <nav
+          aria-label="Mobile sections"
+          className="flex items-center gap-5 overflow-x-auto border-t border-border px-6 py-2 text-xs text-muted-foreground sm:hidden"
+        >
+          <a href="#experience" className="shrink-0 transition-colors hover:text-foreground">
+            Experience
+          </a>
+          <a href="#projects" className="shrink-0 transition-colors hover:text-foreground">
+            Projects
+          </a>
+          <a href="#skills" className="shrink-0 transition-colors hover:text-foreground">
+            Skills
+          </a>
+          <a href="#education" className="shrink-0 transition-colors hover:text-foreground">
+            Education
+          </a>
+        </nav>
       </header>
 
       <main id="top" className="mx-auto max-w-4xl px-6 py-12">

@@ -12,7 +12,7 @@ export const experience: readonly ExperienceItem[] = [
       'Refactored a monolithic Node.js/Express backend into a 3-layer architecture (Controllers, Services, Repositories), removing 1,500+ lines of controller bloat.',
       'Authored 1,932 Jest unit and integration tests across 88 test files for a healthcare platform, bringing service coverage above 85%.',
       'Evaluated headless CMS options and integrated Payload CMS 3 into Next.js App Router with dual-schema PostgreSQL isolation (16 collections) and S3 media storage.',
-      'Built timed assessment workflows, Stripe checkout webhooks, Mux progress tracking, and single-session Clerk enforcement for an nursing education platform.',
+      'Built timed assessment workflows, Stripe checkout webhooks, Mux progress tracking, and single-session Clerk enforcement for a nursing education platform.',
     ],
     stack: [
       'Node.js',

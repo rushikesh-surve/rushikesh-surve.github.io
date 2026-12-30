@@ -22,7 +22,16 @@ export function Hero({ profile }: HeroProps) {
             </h1>
 
             <p className="mt-3 text-lg font-medium text-accent sm:text-xl">
-                {profile.role}
+                {profile.role.includes('(') ? (
+                    <>
+                        {profile.role.slice(0, profile.role.indexOf('('))}
+                        <span className="whitespace-nowrap">
+                            {profile.role.slice(profile.role.indexOf('('))}
+                        </span>
+                    </>
+                ) : (
+                    profile.role
+                )}
             </p>
 
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">

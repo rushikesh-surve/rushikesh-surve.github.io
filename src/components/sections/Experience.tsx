@@ -53,7 +53,7 @@ export function Experience({ items }: ExperienceProps) {
 
                         <div className="mt-4 flex flex-wrap gap-1.5">
                             {item.stack.map((tech) => (
-                                <Badge key={tech} variant="default">
+                                <Badge key={tech} variant="muted">
                                     {tech}
                                 </Badge>
                             ))}

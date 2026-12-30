@@ -18,7 +18,7 @@ export function Education({ items }: EducationProps) {
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         {items.map((item) => (
           <Card key={item.id} className="flex flex-col gap-1.5">
-            <div className="flex items-start justify-between gap-3">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
               <h3 className="text-base font-medium text-foreground">
                 {item.degree}
               </h3>

@@ -2,11 +2,13 @@ import { Moon, Sun } from 'lucide-react'
 import { education } from './data/education'
 import { experience } from './data/experience'
 import { profile } from './data/profile'
+import { projects } from './data/projects'
 import { skills } from './data/skills'
 import { useTheme } from './hooks/useTheme'
 import { Education } from './components/sections/Education'
 import { Experience } from './components/sections/Experience'
 import { Hero } from './components/sections/Hero'
+import { Projects } from './components/sections/Projects'
 import { Skills } from './components/sections/Skills'
 
 /**
@@ -62,6 +64,7 @@ function App() {
       <main id="top" className="mx-auto max-w-4xl px-6 py-12">
         <Hero profile={profile} />
         <Experience items={experience} />
+        <Projects items={projects} />
         <Skills groups={skills} />
         <Education items={education} />
       </main>
